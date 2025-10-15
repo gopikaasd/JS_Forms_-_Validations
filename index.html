@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms</title>
+</head>
+
+<body>
+
+    <form action="" id="studentForm">
+        <div>
+            <label for="">FirstName : </label>
+            <input type="text" name="" id="firstName" required minlength="3" maxlength="25"
+                placeholder="Enter Your First Name">
+        </div>
+        <br>
+        <div>
+            <label for="">LastName : </label>
+            <input type="text" name="" id="lastName" placeholder="Enter Your last Name">
+        </div>
+        <br>
+
+        <div>
+            <label for="">Age : </label>
+            <input type="number" name="" id="age" required min="0" max="100" placeholder="Enter Your Age" style="width: 150px;">
+        </div>
+        <br>
+        <div>
+            <input type="submit">
+        </div>
+
+
+
+    </form>
+    <p id="message"></p>
+    <script>
+        let studentForm = document.getElementById('studentForm');
+
+        // const firstName = document.getElementById('firstName');
+
+        const firstName = studentForm['firstName'];
+        const lastName = document.getElementById('lastName');
+        const age = document.getElementById('age');
+        const message = document.getElementById('message');
+
+        studentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // console.log("submit");
+
+            let firstNameValue = firstName.value;
+            console.log(firstNameValue);
+
+            let lastNameValue = lastName.value;
+            let ageValue = age.value;
+
+            if (ageValue < 0 || ageValue > 100) {
+                message.style.color = "Red";
+                message.textContent = "Invalid age";
+                return;
+            }
+
+            if (firstNameValue.length < 3 || firstNameValue.length > 25) {
+                message.style.color = "Red";
+                message.textContent = "Invalid FirstName";
+                return;
+            }
+
+            console.log("Form Submitted Successfully", firstNameValue, lastNameValue, ageValue);
+            message.style.color = "Green";
+            message.textContent = "Form Submitted Successfully";
+            studentForm.reset();
+        })
+    </script>
+</body>
+
+</html>
